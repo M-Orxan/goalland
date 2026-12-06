@@ -41,6 +41,11 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
 
+    // --- MapStruct (must be listed after Lombok; binding keeps them compatible) ---
+    implementation 'org.mapstruct:mapstruct:1.6.3'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
     // --- Phase 6: security (enabling it locks every endpoint behind login) ---
     // implementation 'org.springframework.boot:spring-boot-starter-security'
     // testImplementation 'org.springframework.security:spring-security-test'
