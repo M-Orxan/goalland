@@ -32,7 +32,6 @@ public class Branch {
     @Column(name = "description", columnDefinition = "text")
     private String description;
 
-    @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 

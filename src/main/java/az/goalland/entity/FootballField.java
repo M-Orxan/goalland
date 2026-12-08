@@ -32,9 +32,7 @@ public class FootballField {
     @Column(name = "name", nullable = false, length = 100)
     private String name;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private Instant createdAt;
+
 
     public FootballField(Branch branch, Integer fieldNumber, String name) {
         this.branch = branch;
