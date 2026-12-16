@@ -14,6 +14,8 @@ import az.goalland.service.BranchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,7 +59,9 @@ public class BranchServiceImpl implements BranchService {
     public List<FieldResponse> getFieldsByBranchId(Long id) {
         Branch branch = branchRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(ErrorCode.BRANCH_NOT_FOUND));
-        List<FootballField> fields=footballFieldRepository.findByBranchId(branch.getId());
+        List<FootballField> fields=footballFieldRepository.findByBranchIdOrderByFieldNumber(branch.getId());
         return footballFieldMapper.toResponseList(fields);
     }
+
+
 }
