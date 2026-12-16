@@ -19,5 +19,5 @@ public interface FootballFieldRepository extends JpaRepository<FootballField,Lon
             "from FootballField f group by f.branch.id")
     List<BranchFieldCount> countFieldsGroupedByBranch();
 
-    List<FootballField> findByBranchIdOrderByFieldNumber(Long branchId);
+    List<FootballField> findByBranchId(Long branchId);
 }

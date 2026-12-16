@@ -24,7 +24,3 @@ server:
   port: ${SERVER_PORT:8080}
 
 
-goalland:
-  business:
-    opening-time: "09:00"
-    closing-time: "23:00"
